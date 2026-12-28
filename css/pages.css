@@ -61,6 +61,25 @@
   flex-direction: column;
 }
 
+[id^="service-"] {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.service-highlight .arch-card {
+  animation: serviceCardHighlight 1.6s ease-out;
+}
+
+@keyframes serviceCardHighlight {
+  0% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.28), 0 18px 38px rgba(20, 20, 19, 0.08);
+  }
+  100% {
+    border-color: var(--border-hairline);
+    box-shadow: 0 0 0 0 rgba(140, 109, 70, 0);
+  }
+}
+
 .partition-img-box {
   position: relative;
   width: 100%;

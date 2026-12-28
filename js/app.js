@@ -35,7 +35,7 @@ async function loadPagePartials() {
 
   try {
     const htmlChunks = await Promise.all(
-      pageFiles.map((file) => fetch(`${file}?v=25`, { cache: 'no-store' }).then((res) => {
+      pageFiles.map((file) => fetch(`${file}?v=26`, { cache: 'no-store' }).then((res) => {
         if (!res.ok) throw new Error(`Failed to load ${file}`);
         return res.text();
       }))
@@ -146,6 +146,7 @@ function initNavigation() {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const targetPageId = link.getAttribute('data-nav-target');
+      const scrollTargetId = link.getAttribute('data-scroll-to');
       if (!targetPageId) return;
 
       // Close mobile navbar if open
@@ -155,7 +156,7 @@ function initNavigation() {
         if (bsCollapse) bsCollapse.hide();
       }
 
-      navigateToPage(targetPageId);
+      navigateToPage(targetPageId, scrollTargetId);
     });
   });
 
@@ -212,12 +213,45 @@ const PAGE_LABELS = {
   contact: 'Contact Us'
 };
 
-function navigateToPage(targetPageId) {
+function scrollToElementWithOffset(elementId, instant) {
+  const el = document.getElementById(elementId);
+  if (!el) {
+    if (instant) scrollToTopInstant();
+    return;
+  }
+
+  const nav = document.querySelector('.custom-navbar');
+  const navHeight = nav ? nav.offsetHeight : 76;
+  const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - navHeight - 24);
+
+  if (instant) {
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, targetY);
+    requestAnimationFrame(() => {
+      html.style.scrollBehavior = prevBehavior;
+    });
+  } else {
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }
+
+  el.classList.remove('service-highlight');
+  void el.offsetWidth;
+  el.classList.add('service-highlight');
+  setTimeout(() => el.classList.remove('service-highlight'), 1800);
+}
+
+function navigateToPage(targetPageId, scrollTargetId) {
   const currentPage = document.querySelector('.page-view.active-page');
   const currentPageId = currentPage ? currentPage.id.replace('page-', '') : 'home';
 
   if (currentPageId === targetPageId) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scrollTargetId) {
+      scrollToElementWithOffset(scrollTargetId, false);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     return;
   }
 
@@ -229,7 +263,11 @@ function navigateToPage(targetPageId) {
   if (!curtain) {
     switchPageView(targetPageId);
     updateUrlHashWithoutPopstate(targetPageId);
-    scrollToTopInstant();
+    if (scrollTargetId) {
+      scrollToElementWithOffset(scrollTargetId, true);
+    } else {
+      scrollToTopInstant();
+    }
     refreshScrollReveal();
     return;
   }
@@ -251,7 +289,11 @@ function navigateToPage(targetPageId) {
     try {
       switchPageView(targetPageId);
       updateUrlHashWithoutPopstate(targetPageId);
-      scrollToTopInstant();
+      if (scrollTargetId) {
+        scrollToElementWithOffset(scrollTargetId, true);
+      } else {
+        scrollToTopInstant();
+      }
       refreshScrollReveal();
     } catch (err) {
       console.error('Error during page transition:', err);
