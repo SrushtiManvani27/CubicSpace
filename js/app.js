@@ -35,7 +35,7 @@ async function loadPagePartials() {
 
   try {
     const htmlChunks = await Promise.all(
-      pageFiles.map((file) => fetch(`${file}?v=24`, { cache: 'no-store' }).then((res) => {
+      pageFiles.map((file) => fetch(`${file}?v=25`, { cache: 'no-store' }).then((res) => {
         if (!res.ok) throw new Error(`Failed to load ${file}`);
         return res.text();
       }))
@@ -302,7 +302,7 @@ function initGlassLibrary() {
   grid.innerHTML = categories.map((cat) => `
     <div class="col-md-4">
       <a href="#glass-${cat.id}" data-nav-target="glass-${cat.id}" class="glass-category-card">
-        <span class="glass-category-img"><img src="${cat.cover}" alt="${cat.title} glass" loading="lazy"></span>
+        <span class="glass-category-img"><img src="${cat.cover}" alt="${cat.title} glass" loading="lazy" decoding="async"></span>
         <span class="glass-category-title">${cat.title}</span>
         <span class="glass-category-text">${cat.tagline}</span>
         <span class="btn-arch-outline glass-category-btn">View ${cat.finishes.length} Finishes</span>
@@ -346,7 +346,7 @@ function renderGlassLibrary(page, cat, categories) {
           ${cat.finishes.map((f) => `
             <div class="col-xl-3 col-lg-4 col-6 glass-finish-item" data-group="${f.group}" data-search="${[f.name, f.group, f.desc, ...f.uses].join(' ').toLowerCase()}">
               <button type="button" class="glass-finish-card" data-finish="${f.id}">
-                <span class="glass-finish-img"><img src="${glassImage(f)}" alt="${f.name} glass sample" loading="lazy"></span>
+                <span class="glass-finish-img"><img src="${glassImage(f)}" alt="${f.name} glass sample" loading="lazy" decoding="async"></span>
                 <span class="glass-finish-bar"><span>${f.name}</span><small>${f.group}</small></span>
               </button>
             </div>
@@ -398,7 +398,7 @@ function openGlassFinish(finish, cat) {
 
   document.getElementById('specModalTitle').textContent = finish.name;
   content.innerHTML = `
-    <img src="${glassImage(finish)}" class="img-fluid rounded border w-100 mb-3" alt="${finish.name} glass sample">
+    <img src="${glassImage(finish)}" class="img-fluid rounded border w-100 mb-3" alt="${finish.name} glass sample" decoding="async">
     <div class="small fw-semibold mb-2" style="color: var(--accent);">${cat.title} &bull; ${finish.group}</div>
     <p class="text-secondary mb-3">${finish.desc}</p>
     <div class="small fw-semibold mb-2">Works well for</div>
@@ -452,7 +452,7 @@ function renderSolutions() {
       <div class="col-lg-4 col-md-6 mb-4 solution-card-item" data-category="${item.category}">
         <div class="arch-card partition-card h-100">
           <div class="partition-img-box">
-            <img src="${item.image}" alt="${item.title}" class="partition-img" style="--img-pos: ${item.imagePos || 'center center'};" loading="lazy">
+            <img src="${item.image}" alt="${item.title}" class="partition-img" style="--img-pos: ${item.imagePos || 'center center'};" loading="lazy" decoding="async">
             <span class="partition-category-pill">${item.categoryLabel}</span>
           </div>
           <div class="partition-body">

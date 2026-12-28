@@ -1,0 +1,7 @@
+# Large offline preview bundle (not used by the live website)
+preview.html
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
