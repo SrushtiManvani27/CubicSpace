@@ -35,7 +35,7 @@ async function loadPagePartials() {
 
   try {
     const htmlChunks = await Promise.all(
-      pageFiles.map((file) => fetch(`${file}?v=26`, { cache: 'no-store' }).then((res) => {
+      pageFiles.map((file) => fetch(`${file}?v=27`, { cache: 'no-store' }).then((res) => {
         if (!res.ok) throw new Error(`Failed to load ${file}`);
         return res.text();
       }))
@@ -147,6 +147,7 @@ function initNavigation() {
       e.preventDefault();
       const targetPageId = link.getAttribute('data-nav-target');
       const scrollTargetId = link.getAttribute('data-scroll-to');
+      const serviceGroup = link.getAttribute('data-service-target');
       if (!targetPageId) return;
 
       // Close mobile navbar if open
@@ -156,7 +157,7 @@ function initNavigation() {
         if (bsCollapse) bsCollapse.hide();
       }
 
-      navigateToPage(targetPageId, scrollTargetId);
+      navigateToPage(targetPageId, scrollTargetId, serviceGroup);
     });
   });
 
@@ -213,7 +214,23 @@ const PAGE_LABELS = {
   contact: 'Contact Us'
 };
 
-function scrollToElementWithOffset(elementId, instant) {
+function highlightServiceGroup(group, fallbackEl) {
+  const targets = group
+    ? Array.from(document.querySelectorAll(`[data-service-group="${group}"]`))
+    : (fallbackEl ? [fallbackEl] : []);
+
+  if (!targets.length) return;
+  document.querySelectorAll('.service-highlight').forEach((node) => node.classList.remove('service-highlight'));
+  targets.forEach((node) => {
+    void node.offsetWidth;
+    node.classList.add('service-highlight');
+  });
+  setTimeout(() => {
+    targets.forEach((node) => node.classList.remove('service-highlight'));
+  }, 2400);
+}
+
+function scrollToElementWithOffset(elementId, instant, serviceGroup, delayHighlight) {
   const el = document.getElementById(elementId);
   if (!el) {
     if (instant) scrollToTopInstant();
@@ -236,19 +253,20 @@ function scrollToElementWithOffset(elementId, instant) {
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 
-  el.classList.remove('service-highlight');
-  void el.offsetWidth;
-  el.classList.add('service-highlight');
-  setTimeout(() => el.classList.remove('service-highlight'), 1800);
+  if (delayHighlight) {
+    setTimeout(() => highlightServiceGroup(serviceGroup, el), 380);
+  } else {
+    highlightServiceGroup(serviceGroup, el);
+  }
 }
 
-function navigateToPage(targetPageId, scrollTargetId) {
+function navigateToPage(targetPageId, scrollTargetId, serviceGroup) {
   const currentPage = document.querySelector('.page-view.active-page');
   const currentPageId = currentPage ? currentPage.id.replace('page-', '') : 'home';
 
   if (currentPageId === targetPageId) {
     if (scrollTargetId) {
-      scrollToElementWithOffset(scrollTargetId, false);
+      scrollToElementWithOffset(scrollTargetId, false, serviceGroup, false);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -264,7 +282,7 @@ function navigateToPage(targetPageId, scrollTargetId) {
     switchPageView(targetPageId);
     updateUrlHashWithoutPopstate(targetPageId);
     if (scrollTargetId) {
-      scrollToElementWithOffset(scrollTargetId, true);
+      scrollToElementWithOffset(scrollTargetId, true, serviceGroup, false);
     } else {
       scrollToTopInstant();
     }
@@ -290,7 +308,7 @@ function navigateToPage(targetPageId, scrollTargetId) {
       switchPageView(targetPageId);
       updateUrlHashWithoutPopstate(targetPageId);
       if (scrollTargetId) {
-        scrollToElementWithOffset(scrollTargetId, true);
+        scrollToElementWithOffset(scrollTargetId, true, serviceGroup, true);
       } else {
         scrollToTopInstant();
       }

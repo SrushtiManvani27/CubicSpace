@@ -66,13 +66,13 @@
 }
 
 .service-highlight .arch-card {
-  animation: serviceCardHighlight 1.6s ease-out;
+  animation: serviceCardHighlight 2.2s ease-out;
 }
 
 @keyframes serviceCardHighlight {
-  0% {
+  0%, 35% {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.28), 0 18px 38px rgba(20, 20, 19, 0.08);
+    box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.34), 0 18px 38px rgba(20, 20, 19, 0.1);
   }
   100% {
     border-color: var(--border-hairline);
