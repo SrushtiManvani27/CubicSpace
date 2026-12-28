@@ -1,0 +1,703 @@
+/* ==========================================================================
+   FILTER BAR & ARCHITECTURAL CARDS
+   ========================================================================== */
+.section-padded {
+  padding: 88px 0;
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+/* Architectural Card */
+.arch-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  overflow: hidden;
+}
+
+.arch-card:hover {
+  border-color: var(--border-hairline-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(20, 20, 19, 0.06);
+}
+
+.partition-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.partition-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.partition-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--img-pos, center center);
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.partition-card:hover .partition-img {
+  transform: scale(1.04);
+}
+
+.partition-category-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+}
+
+.partition-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.partition-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.partition-subtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.partition-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.partition-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+.partition-features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.partition-features-list li i {
+  color: var(--accent);
+  margin-top: 3px;
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   ABOUT & CONTACT PAGES
+   ========================================================================== */
+.subpage-header {
+  padding-top: calc(var(--nav-height) + 64px);
+  padding-bottom: 48px;
+}
+
+/* Contact Form */
+.form-floating > .form-control,
+.form-floating > .form-select {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  height: calc(3.65rem + 2px);
+  min-height: calc(3.65rem + 2px);
+  padding: 1.65rem 1rem 0.5rem;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.form-floating > textarea.form-control {
+  height: 124px;
+  min-height: 124px;
+}
+
+.form-floating > .form-select {
+  padding-right: 2.6rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%238c6d46' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 13px 10px;
+}
+
+.form-floating > label {
+  padding: 1.02rem 1rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Remove Bootstrap's solid white label backdrop pill so it blends seamlessly */
+.form-floating > .form-control:focus ~ label::after,
+.form-floating > .form-control:not(:placeholder-shown) ~ label::after,
+.form-floating > .form-select ~ label::after {
+  background-color: transparent !important;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  transform: scale(0.92) translateY(-0.55rem) translateX(0.15rem);
+  opacity: 1;
+}
+
+.form-floating > .form-control:focus,
+.form-floating > .form-select:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.12);
+}
+
+.form-select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.contact-info-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon-box {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   GLASS LIBRARY (pages/glass.html)
+   ========================================================================== */
+.glass-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.glass-category-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+}
+
+.glass-category-img img,
+.glass-finish-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-category-card:hover img,
+.glass-finish-card:hover img {
+  transform: scale(1.04);
+}
+
+.glass-category-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 20px;
+}
+
+.glass-category-text {
+  max-width: 320px;
+  margin: 6px 0 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.glass-category-btn {
+  margin-top: auto;
+}
+
+.glass-category-card:hover .glass-category-btn {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.glass-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.glass-breadcrumb a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.glass-breadcrumb a:hover,
+.glass-siblings a:hover {
+  color: var(--accent);
+}
+
+.glass-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.glass-search:focus-within {
+  border-color: var(--accent);
+}
+
+.glass-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.glass-group-tabs {
+  justify-content: flex-start;
+}
+
+.glass-finish-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.glass-finish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(20, 20, 19, 0.1);
+}
+
+.glass-finish-card:focus-visible,
+.glass-category-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.glass-finish-img {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.glass-finish-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  color: var(--text-on-dark);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.glass-finish-bar small {
+  color: #c5a880;
+  font-size: 0.74rem;
+}
+
+.glass-siblings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.glass-siblings a {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.glass-siblings a i {
+  margin-left: 6px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   UNIQUE GLASS PARTITION JOURNEY TIMELINE (pages/about.html)
+   ========================================================================== */
+.journey-section {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 44px 32px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-dark-hairline);
+}
+
+.journey-partition-track {
+  position: relative;
+  border-top: 4px solid #35322d;
+  border-bottom: 4px solid #35322d;
+  box-shadow:
+    inset 0 1px 0 rgba(197, 168, 128, 0.45),
+    inset 0 -1px 0 rgba(197, 168, 128, 0.45);
+  padding: 10px 0;
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  border-radius: 4px;
+}
+
+.journey-partition-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 13, 0.72);
+  z-index: 0;
+}
+
+.journey-panes-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  height: 360px;
+}
+
+.journey-glass-pane {
+  position: relative;
+  flex: 0 0 68px;
+  height: 100%;
+  border-radius: 3px;
+  border: 2px solid #262420;
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 168, 128, 0.4),
+    0 12px 28px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 16px;
+  transition: flex 0.7s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+/* Different Architectural Glass Finishes per Milestone Pane */
+.journey-glass-pane[data-pane-finish="starphire"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(225, 238, 242, 0.1));
+}
+.journey-glass-pane[data-pane-finish="fluted"] {
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.03) 4px, rgba(255,255,255,0.14) 8px), rgba(20,20,19,0.28);
+}
+.journey-glass-pane[data-pane-finish="bronze"] {
+  background: linear-gradient(135deg, rgba(140, 109, 70, 0.32), rgba(20, 20, 19, 0.35));
+}
+.journey-glass-pane[data-pane-finish="frosted"] {
+  background: linear-gradient(135deg, rgba(246, 245, 240, 0.28), rgba(200, 196, 188, 0.14));
+}
+.journey-glass-pane[data-pane-finish="mesh"] {
+  background: radial-gradient(rgba(197, 168, 128, 0.28) 1px, transparent 1px), rgba(20, 20, 19, 0.32);
+  background-size: 7px 7px;
+}
+.journey-glass-pane[data-pane-finish="crystal"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(197, 168, 128, 0.16));
+}
+
+/* Slimline Brushed Bronze Profile Handle on Each Glass Pane */
+.journey-pane-handle {
+  position: absolute;
+  top: 24%;
+  bottom: 24%;
+  right: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e6d5bc, #8c6d46, #e6d5bc);
+  opacity: 0.75;
+}
+
+/* Vertical Year Label when Collapsed */
+.journey-pane-tab {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(246, 245, 240, 0.85);
+  transition: opacity 0.25s ease;
+}
+
+.journey-glass-pane:hover:not(.active) {
+  border-color: rgba(197, 168, 128, 0.8);
+}
+
+/* Expanded Active Glass Partition Leaf */
+.journey-glass-pane.active {
+  flex: 1 1 auto;
+  cursor: default;
+  padding: 28px 34px;
+  border-color: rgba(197, 168, 128, 0.75);
+}
+
+.journey-glass-pane.active .journey-pane-tab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.journey-pane-content {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.2s, transform 0.4s ease 0.2s;
+  max-width: 540px;
+}
+
+.journey-glass-pane.active .journey-pane-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Diagonal Glass Sheen on Active Pane */
+.journey-glass-pane.active::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -80%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: rotate(24deg);
+  animation: journeySheenSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes journeySheenSweep {
+  0% { left: -80%; }
+  55%, 100% { left: 140%; }
+}
+
+.journey-big-year {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #e6d5bc;
+  margin-bottom: 10px;
+}
+
+.journey-milestone-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c5a880;
+  border: 1px solid rgba(197, 168, 128, 0.45);
+  background: rgba(20, 20, 19, 0.55);
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 991.98px) {
+  .journey-panes-row {
+    flex-direction: column;
+    height: auto;
+  }
+  .journey-glass-pane {
+    flex: 0 0 54px;
+    width: 100%;
+    padding: 12px 18px;
+  }
+  .journey-pane-tab {
+    writing-mode: horizontal-tb;
+    transform: none;
+    justify-content: flex-start;
+    padding-left: 18px;
+  }
+  .journey-glass-pane.active {
+    flex: 0 0 auto;
+    min-height: 230px;
+  }
+}
+
+/* ==========================================================================
+   SUBPAGES RESPONSIVE BREAKPOINTS (PHONES, TABLETS, SMALL LAPTOPS)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .section-padded {
+    padding: 60px 0;
+  }
+  .subpage-header {
+    padding-top: calc(var(--nav-height) + 40px);
+    padding-bottom: 32px;
+  }
+  .portfolio-item {
+    height: 270px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-padded {
+    padding: 48px 0;
+  }
+  .subpage-header {
+    padding-top: calc(var(--nav-height) + 28px);
+    padding-bottom: 24px;
+  }
+  .journey-section {
+    padding: 28px 16px;
+    border-radius: 10px;
+  }
+  .journey-glass-pane.active {
+    padding: 20px 18px;
+  }
+  .partition-body {
+    padding: 18px;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+  .portfolio-item {
+    height: 240px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .glass-category-img {
+    aspect-ratio: 4 / 3;
+  }
+  .glass-finish-bar {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
